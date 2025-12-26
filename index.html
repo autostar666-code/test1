@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>尾牙電視優惠試算</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            /* 喜氣紅漸層背景 */
+            background: linear-gradient(135deg, #d31027 0%, #ea384d 100%);
+            background-image: linear-gradient(135deg, #d31027 0%, #ea384d 100%),
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='%23ffd700' fill-opacity='0.15'%3E%3Cpath fill-rule='evenodd' d='M0 0h32v32H0V0zm16 4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V0h12v4zm12 12a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4v-4h12v4zm-12 12a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-4h12v4zm12-24a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V0h12v4zM4 16a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v4H4v-4zm12 12a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v4h-12v-4zM16 4a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v4h-12V4zm12 12a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v4h-12v-4z'/%3E%3C/g%3E%3C/svg%3E");
+            background-blend-mode: overlay;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 10px;
+        }
+        .container {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid #ffcb05;
+        }
+        h2 {
+            text-align: center;
+            color: #d31027;
+            margin: 0 0 20px 0;
+            font-weight: 800;
+        }
+        .input-group {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        input[type="number"] {
+            width: 80%;
+            padding: 12px;
+            font-size: 1.5rem;
+            border: 2px solid #ffd700;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            color: #d31027;
+        }
+        input[type="number"]:focus {
+             outline: none;
+             border-color: #e60012;
+             box-shadow: 0 0 8px rgba(230, 0, 18, 0.3);
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #e60012; 
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: background-color 0.2s, transform 0.1s;
+            box-shadow: 0 4px 10px rgba(230, 0, 18, 0.3);
+        }
+        button:hover {
+            background-color: #c0000f;
+        }
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .comparison-box {
+            display: none;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .card-col {
+            flex: 1;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        /* --- 修改點：左邊 (一般卡) 改亮、改清楚 --- */
+        .col-no-card {
+            background-color: #ffffff; /* 改成純白背景 */
+            border: 2px solid #ddd; /* 邊框加粗一點點 */
+            color: #222; /* 字體改成接近黑色 (原本是#666灰色) */
+        }
+        
+        .col-no-card .col-title {
+            background-color: #f0f0f0; /* 標題加個淺灰底色，增加層次 */
+            padding: 5px;
+            border-radius: 6px;
+        }
+        /* -------------------------------------- */
+
+        .col-yes-card {
+            background-color: #fff0f0;
+            border: 2px solid #e60012;
+            position: relative;
+            transform: scale(1.02);
+            box-shadow: 0 6px 15px rgba(230,0,18,0.2);
+        }
+        
+        .col-title {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .col-yes-card .col-title {
+            color: #e60012;
+            font-size: 1.1rem;
+        }
+
+        .price-detail {
+            font-size: 0.95rem; /* 字體稍微加大 */
+            margin-bottom: 8px;
+            display: flex; 
+            justify-content: space-between;
+        }
+        
+        /* 一般卡的文字顏色設定 */
+        .col-no-card .price-detail {
+            color: #333; /* 深灰色，清楚易讀 */
+            font-weight: 500;
+        }
+
+        .promo-amount {
+            color: #e60012;
+            font-weight: bold;
+        }
+
+        .final-price {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px dashed #ccc;
+        }
+        .final-price small {
+            display: block;
+            font-size: 0.8rem;
+            margin-bottom: 2px;
+            color: #555;
+        }
+        .final-price strong {
+            display: block;
+            font-size: 1.6rem;
+            color: #222; /* 價格也改成深色 */
+        }
+        .col-yes-card .final-price strong {
+            color: #e60012;
+            font-size: 1.8rem;
+        }
+
+        .diff-alert {
+            display: none;
+            margin-top: 15px;
+            background: linear-gradient(45deg, #ffd700, #e60012);
+            color: #fff;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            animation: pulse 2s infinite;
+            box-shadow: 0 4px 15px rgba(230, 0, 18, 0.4);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🧧 電視刷卡比較看看🧧</h2>
+    
+    <div class="input-group">
+        <label for="price" style="display:block; margin-bottom:8px; color:#d31027; font-weight:bold;">請輸入電視金額：</label>
+        <input type="number" id="price" placeholder="例如: 25900" inputmode="numeric">
+    </div>
+
+    <button onclick="calculate()">🧮 開始計算優惠</button>
+
+    <div id="comparisonBox" class="comparison-box" style="display:none;">
+        
+        <div class="card-col col-no-card">
+            <div class="col-title">一般付款/他行卡</div>
+            
+            <div class="price-detail">
+                <span>送商品折價券:</span>
+                <span id="noCardPromo1">$0</span>
+            </div>
+            
+            <div class="price-detail" style="text-decoration: line-through; opacity: 0.6; color:#999;">
+                <span>聯名卡回饋:</span>
+                <span>$0</span>
+            </div>
+            
+            <div class="final-price">
+                <small>入手成本</small>
+                <strong id="noCardFinal">$0</strong>
+            </div>
+        </div>
+
+        <div class="card-col col-yes-card">
+            <div class="col-title">✅ 刷中信聯名卡</div>
+            
+            <div class="price-detail">
+                <span>送商品折價券:</span>
+                <span class="promo-amount" id="yesCardPromo1">$0</span>
+            </div>
+            
+            <div class="price-detail">
+                <span style="color:#e60012; font-weight:bold;">聯名卡回饋:</span>
+                <span class="promo-amount" id="yesCardPromo2">$0</span>
+            </div>
+            
+            <div class="final-price">
+                <small>扣除回饋後成本</small>
+                <strong id="yesCardFinal">$0</strong>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="diffAlert" class="diff-alert">
+        💰 刷這張卡現省 <span id="diffAmount">$0</span> ！
+    </div>
+
+</div>
+
+<script>
+    function calculate() {
+        let price = parseFloat(document.getElementById('price').value);
+        
+        if (isNaN(price) || price <= 0) {
+            alert("請輸入金額！");
+            return;
+        }
+
+        const fmt = (num) => '$' + num.toLocaleString();
+
+        // 1. 送商品折價券 (滿5000送600, 上限6000)
+        let units = Math.floor(price / 5000);
+        let promo1 = units * 600;
+        if (promo1 > 6000) promo1 = 6000;
+
+        // 2. 聯名卡優惠 (滿3000送4%, 上限2000)
+        let promoCard = 0;
+        if (price >= 3000) {
+            promoCard = Math.floor(price * 0.04);
+            if (promoCard > 2000) promoCard = 2000;
+        }
+
+        // 3. 計算最終金額
+        let costNoCard = price - promo1;
+        let costYesCard = price - promo1 - promoCard;
+
+        // 4. 更新畫面
+        
+        // 沒刷卡欄位
+        document.getElementById('noCardPromo1').innerText = fmt(promo1);
+        document.getElementById('noCardFinal').innerText = fmt(costNoCard);
+
+        // 有刷卡欄位
+        document.getElementById('yesCardPromo1').innerText = fmt(promo1);
+        document.getElementById('yesCardPromo2').innerText = fmt(promoCard);
+        document.getElementById('yesCardFinal').innerText = fmt(costYesCard);
+
+        // 顯示差異
+        if (promoCard > 0) {
+            document.getElementById('diffAmount').innerText = fmt(promoCard);
+            document.getElementById('diffAlert').style.display = 'block';
+        } else {
+            document.getElementById('diffAlert').style.display = 'none';
+        }
+
+        document.getElementById('comparisonBox').style.display = 'flex';
+    }
+
+    // Enter 鍵觸發
+    document.getElementById("price").addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+            calculate();
+        }
+    });
+</script>
+
+</body>
+</html>
